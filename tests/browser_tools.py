@@ -27,9 +27,9 @@ from playwright.sync_api import sync_playwright
 
 root = pathlib.Path(__file__).resolve().parents[1]
 sample = (root / 'samples/the-river-keeps.oft.json').read_text()
-TOOLS = ['clearance-log', 'music-cue-sheet', 'call-sheet', 'release-tracker', 'credits-builder', 'name-supers', 'people', 'subject-tracker', 'research-log', 'comps-tracker', 'treatment-builder', 'pitch-deck', 'grant-calendar', 'narrative-library', 'budget', 'budget-converter', 'finance-plan', 'funder-crm', 'cash-flow', 'shooting-calendar', 'interview-prep', 'field-journal', 'location-scout', 'deal-memos', 'gear-list', 'coi-permit-tracker', 'travel-sheet', 'risk-plan', 'security-checklist', 'camera-sound-reports', 'interview-log', 'daily-production-report', 'expense-log', 'festival-submissions', 'press-list', 'partner-crm', 'discussion-guide', 'archive-log', 'footage-log', 'paper-edit', 'structure-board', 'cut-tracker', 'budget-to-actuals', 'fair-use-log', 'license-tracker', 'clearance-report', 'chain-of-title', 'festival-strategy', 'press-notes', 'stills-library', 'awards-social', 'rights-matrix', 'deliverables', 'qc-tracker', 'waterfall', 'revenue-tracker', 'bookings', 'theory-of-change', 'screening-kit', 'impact-report', 'final-cost-report', 'grant-reports', 'contract-archive', 'script-breakdown', 'stripboard', 'day-out-of-days', 'sides', 'shot-list']
+TOOLS = ['campaign-links', 'clearance-log', 'music-cue-sheet', 'call-sheet', 'release-tracker', 'credits-builder', 'name-supers', 'people', 'subject-tracker', 'research-log', 'comps-tracker', 'treatment-builder', 'pitch-deck', 'grant-calendar', 'narrative-library', 'budget', 'budget-converter', 'finance-plan', 'funder-crm', 'cash-flow', 'shooting-calendar', 'interview-prep', 'field-journal', 'location-scout', 'deal-memos', 'gear-list', 'coi-permit-tracker', 'travel-sheet', 'risk-plan', 'security-checklist', 'camera-sound-reports', 'interview-log', 'daily-production-report', 'expense-log', 'festival-submissions', 'press-list', 'partner-crm', 'discussion-guide', 'archive-log', 'footage-log', 'paper-edit', 'structure-board', 'cut-tracker', 'budget-to-actuals', 'fair-use-log', 'license-tracker', 'clearance-report', 'chain-of-title', 'festival-strategy', 'press-notes', 'stills-library', 'awards-social', 'rights-matrix', 'deliverables', 'qc-tracker', 'waterfall', 'revenue-tracker', 'bookings', 'theory-of-change', 'screening-kit', 'impact-report', 'final-cost-report', 'grant-reports', 'contract-archive', 'script-breakdown', 'stripboard', 'day-out-of-days', 'sides', 'shot-list']
 COLLECTIONS = ['project', 'people', 'locations', 'thirdPartyElements', 'contracts', 'assets', 'musicCueSheet', 'callSheets']
-PRINT_BTN = {'shot-list': '#printBtn', 'sides': '#printBtn', 'stripboard': '#printBtn', 'day-out-of-days': '#printBtn', 'script-breakdown': '#printBtn', 'contract-archive': '#printBtn', 'grant-reports': '#printBtn', 'final-cost-report': '#printBtn', 'impact-report': '#printBtn', 'screening-kit': '#printBtn', 'theory-of-change': '#printBtn', 'bookings': '#printBtn', 'revenue-tracker': '#printBtn', 'waterfall': '#printBtn', 'qc-tracker': '#printBtn', 'deliverables': '#printBtn', 'rights-matrix': '#printBtn', 'awards-social': '#printBtn', 'stills-library': '#printBtn', 'press-notes': '#printBtn', 'festival-strategy': '#printBtn', 'clearance-log': '#printBtn', 'music-cue-sheet': '#printBtn', 'call-sheet': '#printAllBtn', 'release-tracker': '#printBtn',
+PRINT_BTN = {'campaign-links': '#printBtn', 'shot-list': '#printBtn', 'sides': '#printBtn', 'stripboard': '#printBtn', 'day-out-of-days': '#printBtn', 'script-breakdown': '#printBtn', 'contract-archive': '#printBtn', 'grant-reports': '#printBtn', 'final-cost-report': '#printBtn', 'impact-report': '#printBtn', 'screening-kit': '#printBtn', 'theory-of-change': '#printBtn', 'bookings': '#printBtn', 'revenue-tracker': '#printBtn', 'waterfall': '#printBtn', 'qc-tracker': '#printBtn', 'deliverables': '#printBtn', 'rights-matrix': '#printBtn', 'awards-social': '#printBtn', 'stills-library': '#printBtn', 'press-notes': '#printBtn', 'festival-strategy': '#printBtn', 'clearance-log': '#printBtn', 'music-cue-sheet': '#printBtn', 'call-sheet': '#printAllBtn', 'release-tracker': '#printBtn',
              'credits-builder': '#printBtn', 'name-supers': '#printBtn', 'people': '#printBtn', 'subject-tracker': '#printBtn', 'research-log': '#printBtn', 'comps-tracker': '#printBtn', 'treatment-builder': '#printBtn', 'pitch-deck': '#printBtn', 'grant-calendar': '#printBtn', 'narrative-library': '#printBtn', 'budget': '#printBtn', 'budget-converter': '#printBtn', 'finance-plan': '#printBtn', 'funder-crm': '#printBtn', 'cash-flow': '#printBtn', 'shooting-calendar': '#printBtn', 'interview-prep': '#printBtn', 'field-journal': '#printBtn', 'location-scout': '#printBtn', 'deal-memos': '#printBtn', 'gear-list': '#printBtn', 'coi-permit-tracker': '#printBtn', 'travel-sheet': '#printBtn', 'risk-plan': '#printBtn', 'security-checklist': '#printBtn', 'camera-sound-reports': '#printBtn', 'interview-log': '#printBtn', 'daily-production-report': '#printBtn', 'expense-log': '#printBtn', 'festival-submissions': '#printBtn', 'press-list': '#printBtn', 'partner-crm': '#printBtn', 'discussion-guide': '#printBtn', 'archive-log': '#printBtn', 'footage-log': '#printBtn', 'paper-edit': '#printBtn', 'structure-board': '#printBtn', 'cut-tracker': '#printBtn', 'budget-to-actuals': '#printBtn', 'fair-use-log': '#printBtn', 'license-tracker': '#printBtn', 'clearance-report': '#printBtn', 'chain-of-title': '#printBtn'}
 PHONE = {'width': 390, 'height': 844}
 # The button that opens each tool's main dialog, for the phone-width check. Most tools use #addBtn.
@@ -445,7 +445,7 @@ def test_credits_builder(browser, fake):
     ctx.close()
 
 # Each spreadsheet template's columns must appear in its tool's CSV export, in the same order.
-TEMPLATE_EXPORTS = [('shot-list', 'shot-list-template.csv'), ('script-breakdown', 'script-breakdown-template.csv'), ('contract-archive', 'contract-archive-template.csv'), ('final-cost-report', 'final-cost-report-template.csv'), ('impact-report', 'impact-results-template.csv'), ('theory-of-change', 'theory-of-change-template.csv'), ('bookings', 'bookings-template.csv'), ('revenue-tracker', 'revenue-template.csv'), ('waterfall', 'waterfall-template.csv'), ('qc-tracker', 'qc-issues-template.csv'), ('deliverables', 'deliverables-template.csv'), ('rights-matrix', 'rights-matrix-template.csv'), ('stills-library', 'stills-caption-sheet-template.csv'), ('festival-strategy', 'festival-strategy-template.csv'), ('fair-use-log', 'fair-use-template.csv'), ('license-tracker', 'licenses-template.csv'), ('clearance-report', 'clearance-report-template.csv'), ('chain-of-title', 'chain-of-title-template.csv'), ('structure-board', 'structure-board-template.csv'), ('cut-tracker', 'cut-notes-template.csv'), ('budget-to-actuals', 'cost-report-template.csv'), ('footage-log', 'footage-log-template.csv'), ('paper-edit', 'paper-edit-template.csv'), ('press-list', 'press-list-template.csv'), ('partner-crm', 'partner-crm-template.csv'), ('camera-sound-reports', 'camera-and-sound-reports-template.csv'), ('interview-log', 'interview-moments-template.csv'), ('travel-sheet', 'travel-sheet-template.csv'), ('risk-plan', 'risk-assessment-template.csv'), ('security-checklist', 'security-checklist-template.csv'), ('gear-list', 'gear-list-template.csv'), ('coi-permit-tracker', 'certificates-and-permits-template.csv'), ('location-scout', 'location-scout-template.csv'), ('deal-memos', 'deal-memos-template.csv'), ('shooting-calendar', 'shooting-calendar-template.csv'), ('interview-prep', 'interview-questions-template.csv'), ('funder-crm', 'funder-crm-template.csv'), ('cash-flow', 'cash-flow-template.csv'), ('budget', 'budget-template.csv'), ('finance-plan', 'finance-plan-template.csv'), ('grant-calendar', 'grant-calendar-template.csv'), ('clearance-log', 'clearance-log-template.csv'), ('release-tracker', 'release-log-template.csv'),
+TEMPLATE_EXPORTS = [('campaign-links', 'campaign-links-template.csv'), ('shot-list', 'shot-list-template.csv'), ('script-breakdown', 'script-breakdown-template.csv'), ('contract-archive', 'contract-archive-template.csv'), ('final-cost-report', 'final-cost-report-template.csv'), ('impact-report', 'impact-results-template.csv'), ('theory-of-change', 'theory-of-change-template.csv'), ('bookings', 'bookings-template.csv'), ('revenue-tracker', 'revenue-template.csv'), ('waterfall', 'waterfall-template.csv'), ('qc-tracker', 'qc-issues-template.csv'), ('deliverables', 'deliverables-template.csv'), ('rights-matrix', 'rights-matrix-template.csv'), ('stills-library', 'stills-caption-sheet-template.csv'), ('festival-strategy', 'festival-strategy-template.csv'), ('fair-use-log', 'fair-use-template.csv'), ('license-tracker', 'licenses-template.csv'), ('clearance-report', 'clearance-report-template.csv'), ('chain-of-title', 'chain-of-title-template.csv'), ('structure-board', 'structure-board-template.csv'), ('cut-tracker', 'cut-notes-template.csv'), ('budget-to-actuals', 'cost-report-template.csv'), ('footage-log', 'footage-log-template.csv'), ('paper-edit', 'paper-edit-template.csv'), ('press-list', 'press-list-template.csv'), ('partner-crm', 'partner-crm-template.csv'), ('camera-sound-reports', 'camera-and-sound-reports-template.csv'), ('interview-log', 'interview-moments-template.csv'), ('travel-sheet', 'travel-sheet-template.csv'), ('risk-plan', 'risk-assessment-template.csv'), ('security-checklist', 'security-checklist-template.csv'), ('gear-list', 'gear-list-template.csv'), ('coi-permit-tracker', 'certificates-and-permits-template.csv'), ('location-scout', 'location-scout-template.csv'), ('deal-memos', 'deal-memos-template.csv'), ('shooting-calendar', 'shooting-calendar-template.csv'), ('interview-prep', 'interview-questions-template.csv'), ('funder-crm', 'funder-crm-template.csv'), ('cash-flow', 'cash-flow-template.csv'), ('budget', 'budget-template.csv'), ('finance-plan', 'finance-plan-template.csv'), ('grant-calendar', 'grant-calendar-template.csv'), ('clearance-log', 'clearance-log-template.csv'), ('release-tracker', 'release-log-template.csv'),
                     ('music-cue-sheet', 'music-cue-sheet-template.csv'), ('name-supers', 'name-supers-template.csv'),
                     ('subject-tracker', 'subject-tracker-template.csv'), ('research-log', 'research-log-template.csv'),
                     ('comps-tracker', 'comps-tracker-template.csv'), ('festival-submissions', 'festival-submissions-template.csv')]
@@ -4350,6 +4350,70 @@ def test_theory_of_change(browser, fake):
     check(not errs, 'no page errors %s' % errs)
     ctx.close()
 
+def test_campaign_links(browser, fake):
+    original = json.loads(sample)
+    ctx, pg, errs = new_page(browser, 'campaign-links', fake)
+    open_sample(pg, fake)
+    check(pg.locator('#rows .row').count() == 4, 'lists the sample project\'s links')
+    check('2 partners, 1 link for them' in pg.inner_text('#from') and '2 indicators, 3 links for them' in pg.inner_text('#from'), 'shows what it reads from the project')
+    # One link: existing parameters keep their encoding, old tags go, the #fragment stays last, values are cleaned.
+    pg.click('#addBtn')
+    pg.select_option('#f-for', 'partner:partner-river-trust')
+    check(pg.evaluate("document.getElementById('f-source').value") == 'river-valley-trust' and pg.input_value('#f-label') == 'River Valley Trust', 'picking a partner suggests the source and name')
+    pg.fill('#f-base', 'theriverkeeps.example.org/Act?ref=A%20B&utm_source=old&x=1#sign'); pg.locator('#f-base').blur()
+    pg.select_option('#f-medium', 'email')
+    pg.fill('#f-campaign', 'Levee Comments!'); pg.locator('#f-campaign').blur()
+    out = pg.inner_text('#out')
+    check(out == 'https://theriverkeeps.example.org/Act?ref=A%20B&x=1&utm_source=river-valley-trust&utm_medium=email&utm_campaign=levee-comments#sign', 'tags the link, keeping parameters and the #fragment (%s)' % out)
+    msgs = pg.inner_text('#m-campaign') + pg.inner_text('#m-base')
+    check('Changed from "Levee Comments!"' in msgs and "Doesn't follow the naming rule" in msgs and 'https://' in msgs and 'utm_source' in msgs, 'says what it changed and warns about the naming rule')
+    pg.click('#m-campaign .msg-act')
+    check(re.search(r'utm_campaign=\d{4}-\d{2}_levee-comments#sign$', pg.inner_text('#out')), 'fixes the campaign name to the rule in one click')
+    check(pg.locator('#qrBox canvas').count() == 1 and pg.is_enabled('#qrSaveBtn'), 'draws a QR code for the link')
+    pg.fill('#f-content', 'kit qr'); pg.locator('#f-content').blur()
+    pg.select_option('#f-source', '__custom__'); pg.fill('#f-source-custom', 'newsleter')
+    check('newsletter' in pg.inner_text('#m-source'), 'warns about a source close to one already used')
+    pg.click('#m-source .msg-act')
+    check('utm_source=newsletter' in pg.inner_text('#out'), 'uses the existing source in one click')
+    pg.select_option('#f-indicator', 'indicator-comments')
+    with pg.expect_download() as d:
+        pg.click('#qrSaveBtn')
+    png = open(d.value.path(), 'rb').read()
+    check(png[:8] == b'\x89PNG\r\n\x1a\n' and d.value.suggested_filename.endswith('.png'), 'downloads the QR code as a PNG')
+    pg.click('#copyBtn')
+    pg.click('#editorSubmit'); pg.wait_for_timeout(200)
+    check(pg.locator('#rows .row').count() == 5 and 'For River Valley Trust' in pg.inner_text('#rows'), 'saves the link with who it\'s for')
+    pg.fill('#search', 'river valley'); pg.wait_for_timeout(100)
+    check(pg.locator('#rows .row').count() == 1, 'searches the links')
+    pg.fill('#search', ''); pg.wait_for_timeout(100)
+    # A saved combination, then several pages at once.
+    pg.click('#bulkBtn')
+    pg.select_option('#f-preset', 'preset-screening-kits')
+    check(pg.evaluate("document.getElementById('f-medium').value") == 'screening' and pg.input_value('#f-campaign') == '2026-12_levee-comments', 'starts from a saved combination')
+    pg.select_option('#f-source', 'newsletter')
+    pg.fill('#f-bulk', 'example.org/a\nnot an address\nhttps://example.org/b?x=1#y')
+    bulk = pg.inner_text('#bulkOut')
+    check('2 ready, 1 to fix' in pg.inner_text('#bulkCount') and 'https://example.org/b?x=1&utm_source=newsletter&utm_medium=screening&utm_campaign=2026-12_levee-comments#y' in bulk, 'tags several pages and points out the bad one')
+    pg.click('#editorSubmit'); pg.wait_for_timeout(200)
+    check(pg.locator('#rows .row').count() == 7, 'saves the links for several pages')
+    # The naming rule is kept with the project.
+    pg.click('#ruleBtn'); pg.fill('#f-rule', '{yyyy}-{q}_{name}')
+    check('-q' in pg.inner_text('#m-rule'), 'shows an example of the rule')
+    pg.fill('#f-rule', '{nope}'); check("isn't a word the rule knows" in pg.inner_text('#m-rule'), 'flags a rule it can\'t read')
+    pg.fill('#f-rule', '{yyyy}-{q}_{name}'); pg.click('#ruleForm button[type="submit"]'); pg.wait_for_timeout(100)
+    check("Campaigns that don't follow the rule" in pg.inner_text('#checks'), 'lists campaigns that don\'t follow a new rule')
+    pg.click('#rows [data-qr]'); check(pg.locator('#qrBig canvas').count() == 1, 'shows a large QR code'); pg.click('#qrClose')
+    pg.click('#printBtn')
+    check(pg.locator('#report img').count() == 7 and 'Hammond Gazette' in pg.inner_text('#report'), 'prints a link sheet with QR codes')
+    data = saved_project(pg, fake)
+    cl = data['campaignLinks']
+    new = [l for l in cl['links'] if l.get('partnerId') == 'partner-river-trust'][0]
+    check(cl['convention'] == '{yyyy}-{q}_{name}' and len(cl['links']) == 7 and len(cl['presets']) == 1, 'saves the links, rule and combinations')
+    check(new['source'] == 'newsletter' and new['content'] == 'kit-qr' and new['indicatorId'] == 'indicator-comments' and new['base'] == 'https://theriverkeeps.example.org/Act?ref=A%20B&x=1#sign', 'saves each link\'s tags, base address and indicator')
+    check(all(data[k] == original[k] for k in ('partners', 'bookings', 'screenings', 'socialPosts', 'theoryOfChange')), 'leaves the records it reads as they were')
+    check(not errs, 'no page errors %s' % errs)
+    ctx.close()
+
 def test_screening_kit(browser, fake):
     original = json.loads(sample)
     ctx, pg, errs = new_page(browser, 'screening-kit', fake)
@@ -4377,10 +4441,11 @@ def test_screening_kit(browser, fake):
     pg.click('#printBtn'); pg.wait_for_timeout(200)
     r = pg.inner_text('#report')
     check('Screening kit for Hammond Public Library' in r and 'Ask for Marcus.' in r and 'Marcus Bell at the library' in r and 'Book an accessible room' in r, "prints the host's own kit")
+    check('Your link for this screening' in r and 'utm_source=hammond-public-library' in r and pg.locator('#report .r-link img').count() == 1, "prints the host's campaign link and its QR code")
     pg.select_option('#hostSel', ''); pg.wait_for_timeout(100)
     pg.click('#printBtn'); pg.wait_for_timeout(200)
     r = pg.inner_text('#report')
-    check('Screening kit for hosts' in r and 'Marcus Bell at the library' not in r and 'ana@example.com' in r, 'the kit for every host is unchanged')
+    check('Screening kit for hosts' in r and 'Marcus Bell at the library' not in r and 'ana@example.com' in r and 'Your link' not in r, 'the kit for every host is unchanged')
     data = saved_project(pg, fake)
     k = data['screeningKit']
     check(k['hosts'] == {'partner:partner-library': {'note': 'Screening on Dec 5 in the community room. Ask for Marcus.', 'contact': 'Marcus Bell at the library, or Ana Reyes'}}, 'saves what is different for the host')
@@ -5930,6 +5995,8 @@ def main():
         test_bookings(browser, fake)
         print('== theory-of-change / outcomes, indicators, gaps and the diagram')
         test_theory_of_change(browser, fake)
+        print('== campaign-links / tagging, bulk, QR codes, the naming rule and print')
+        test_campaign_links(browser, fake)
         print('== screening-kit / sections, images, checklist and print')
         test_screening_kit(browser, fake)
         print('== impact-report / results, attendance, stories and print')
