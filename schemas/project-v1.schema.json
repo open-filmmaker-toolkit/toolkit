@@ -1364,6 +1364,42 @@
       },
       "additionalProperties": true
     },
+    "campaignLinks": {
+      "type": "object",
+      "description": "Tagged campaign links, kept by campaign links.",
+      "properties": {
+        "convention": { "type": "string", "description": "The naming rule for campaign names, such as {yyyy-mm}_{name}. Empty turns the check off; missing means the default." },
+        "presets": { "type": "array", "description": "Saved combinations of source, medium and campaign.", "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "source": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." }, "medium": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." }, "campaign": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." }, "term": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." }, "content": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." } }, "additionalProperties": true } },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "url"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "label": { "type": "string", "description": "A short name for the link." },
+              "url": { "type": "string", "description": "The tagged link, as it is shared." },
+              "base": { "type": "string", "description": "The page address before tagging." },
+              "source": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." },
+              "medium": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." },
+              "campaign": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." },
+              "term": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." },
+              "content": { "type": "string", "description": "Lowercase letters, numbers, hyphens, underscores and dots." },
+              "partnerId": { "$ref": "#/$defs/id", "description": "The partner in partners it is for." },
+              "bookingId": { "$ref": "#/$defs/id", "description": "The booking in bookings it is for." },
+              "screeningId": { "$ref": "#/$defs/id", "description": "The screening in screenings it is for." },
+              "pressOutletId": { "$ref": "#/$defs/id", "description": "The outlet in pressOutlets it is for." },
+              "socialPostId": { "$ref": "#/$defs/id", "description": "The post in socialPosts it is for." },
+              "indicatorId": { "$ref": "#/$defs/id", "description": "The indicator in theoryOfChange it helps measure." },
+              "created": { "type": "string", "format": "date" },
+              "notes": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
     "impactReport": {
       "type": "object",
       "description": "The impact report, kept by the impact report tool.",

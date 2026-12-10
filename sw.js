@@ -19,6 +19,7 @@ const PAGES = [
   'tools/budget-to-actuals/index.html',
   'tools/call-sheet/index.html',
   'tools/camera-sound-reports/index.html',
+  'tools/campaign-links/index.html',
   'tools/cash-flow/index.html',
   'tools/chain-of-title/index.html',
   'tools/clearance-log/index.html',

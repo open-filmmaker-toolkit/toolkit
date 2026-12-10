@@ -115,6 +115,7 @@ Looking for other free, open-source software for filmmaking, such as editing, so
 | [Partner CRM](tools/partner-crm/) | Track impact partners and shared screenings. | First version |
 | [Discussion guide builder](tools/discussion-guide/) | Make a screening handout with discussion questions. | First version |
 | [Screening kit builder](tools/screening-kit/) | Put together a kit for the people hosting screenings. | First version |
+| [Campaign links](tools/campaign-links/) | Tag the links you share and make QR codes, to see which partner or post sent people. | First version |
 | [Impact report](tools/impact-report/) | Report on your campaign against your theory of change. | First version |
 
 ## Close-Out & Archive
