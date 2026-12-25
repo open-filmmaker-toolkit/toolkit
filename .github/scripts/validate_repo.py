@@ -367,6 +367,17 @@ for sample in sorted((ROOT / "samples").glob("*.oft.json")):
     impact = data.get("impactReport") if isinstance(data.get("impactReport"), dict) else {}
     if set(impact.get("results", {})) - indicator_ids:
         fail(f"{name}: impact report results point to missing indicators")
+    campaign = data.get("campaignLinks") if isinstance(data.get("campaignLinks"), dict) else {}
+    link_list = [x for x in campaign.get("links", []) if isinstance(x, dict)]
+    if len({x.get("id") for x in link_list}) != len(link_list):
+        fail(f"{name}: duplicate IDs in campaignLinks links")
+    targets = {"partnerId": {x.get("id") for x in partner_list}, "bookingId": {x.get("id") for x in data.get("bookings", []) if isinstance(x, dict)},
+               "screeningId": screening_ids, "pressOutletId": {x.get("id") for x in outlet_list},
+               "socialPostId": {x.get("id") for x in data.get("socialPosts", []) if isinstance(x, dict)}, "indicatorId": indicator_ids}
+    for link in link_list:
+        for key, known in targets.items():
+            if link.get(key) and link[key] not in known:
+                fail(f"{name}: campaign link {link.get('id')} {key} points to a missing record")
     grant_ids = {g.get("id") for g in data.get("grants", [])}
     for gr in data.get("grantReports", []):
         if gr.get("grantId") not in grant_ids:
