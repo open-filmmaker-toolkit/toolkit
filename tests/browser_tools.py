@@ -3932,6 +3932,30 @@ def test_stills_library(browser, fake):
     check(not errs, 'no page errors %s' % errs)
     ctx.close()
 
+def test_cant_run_and_side_panel(browser, fake):
+    # A preview that doesn't run scripts, and a browser that is too old, say so instead of showing a dead page.
+    for name in ('discussion-guide', 'expense-log', 'archive-log'):
+        ctx, pg, errs = new_page(browser, name, fake, java_script_enabled=False)
+        check(pg.is_visible('#cantRun') and not pg.is_visible('.page'), '%s: says to open it in a browser when scripts are off' % name)
+        ctx.close()
+        ctx, pg, errs = new_page(browser, name, fake, 'window.structuredClone = undefined;')
+        check(pg.is_visible('#cantRun') and 'too old' in pg.inner_text('#cantRunTitle'), '%s: says when the browser is too old' % name)
+        ctx.close()
+        ctx, pg, errs = new_page(browser, name, fake)
+        check(not pg.is_visible('#cantRun') and pg.is_visible('.page') and not errs, '%s: shows the tool in a current browser' % name)
+        ctx.close()
+    # A side panel taller than the window can still be scrolled to its last control.
+    for name in ('budget', 'budget-to-actuals', 'cash-flow', 'chain-of-title', 'contract-archive'):
+        ctx, pg, errs = new_page(browser, name, fake, viewport={'width': 1280, 'height': 800})
+        open_sample(pg, fake)
+        lost = pg.evaluate("""() => [...document.querySelectorAll('.side button, .side a[href], .side input, .side select')].filter(e => {
+          if (!e.offsetParent) return false;
+          scrollTo(0, 0); e.scrollIntoView({ block: 'nearest' });
+          const r = e.getBoundingClientRect(); return r.height > 0 && (r.bottom <= 0 || r.top >= innerHeight);
+        }).map(e => e.id || e.textContent.trim())""")
+        check(not lost, '%s: every control in the side panel can be scrolled to %s' % (name, lost or ''))
+        ctx.close()
+
 def test_small_screen_fixes(browser, fake):
     # Long export buttons wrap on a 320px screen, and the kit's language menu matches the other menus in dark mode.
     ctx, pg, errs = new_page(browser, 'paper-edit', fake, viewport={'width': 320, 'height': 700})
@@ -5917,6 +5941,7 @@ def main():
         test_month_views(browser, fake)
         test_charts(browser, fake)
         test_small_screen_fixes(browser, fake)
+        test_cant_run_and_side_panel(browser, fake)
         print('== rights-matrix / the grid, overlaps and reverting rights')
         test_rights_matrix(browser, fake)
         print('== deliverables / the list, the project and the checklist')
