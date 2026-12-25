@@ -38,13 +38,14 @@ To try it with data, click **Open file** and choose [`samples/the-river-keeps.of
 - **Sources from the project.** The source list has the usual ones and the partners from the [partner CRM](../partner-crm/), the venues from [bookings](../bookings/) and the outlets from the [press list](../press-list/), or type your own.
 - **Who it's for.** Each link can be for a partner, a booking, a screening, a press outlet or a social post from the [awards and social calendars](../awards-social/). Picking one suggests the source and the short name.
 - **What it measures.** Each link can point to an indicator from the [theory of change](../theory-of-change/), so you know which numbers to look up for the [impact report](../impact-report/).
-- **A naming rule for campaigns,** kept with the project. The usual rule is `{yyyy-mm}_{name}`, such as `2026-12_levee-comments`. A campaign that doesn't follow it gets a warning and a button to fix it. Change the rule, or leave it empty to turn the check off.
+- **A naming rule for campaigns,** kept with the project. The usual rule is `{yyyy-mm}_{name}`, such as `2026-12_levee-comments`. A campaign that doesn't follow it gets a warning and a button to fix it, which keeps a month already in the name. Change the rule, or leave it empty to turn the check off.
 - **Saved combinations.** Save a source, medium and campaign under a name, and start the next link from it.
 - **Several pages at once.** Choose **Tag several pages**, paste one address a line, and each gets the same tags. Addresses that can't be tagged are pointed out.
 - **A QR code for each link,** drawn in the page with no library. Download it as a PNG.
+- **Warns before a shared link changes.** Changing the address or tags of a saved link gives it a new address, and anything already printed keeps the old one. You're told, with a button to save it as a new link instead.
 - **In the screening kit.** The [screening kit builder](../screening-kit/) prints each host's link and QR code in their kit, from the link for that partner or booking.
 - **Prints a link sheet** with each link, who it's for and its QR code.
-- **CSV.** Export the links, or import them from the [spreadsheet template](../../templates/campaign-links-template.csv) or a list of tagged links from somewhere else: choose **Import from a spreadsheet**.
+- **CSV.** Export the links, or import them from the [spreadsheet template](../../templates/campaign-links-template.csv) or a list of tagged links from somewhere else: choose **Import from a spreadsheet**. A row's link is kept as it was shared, so its tags win over the other columns. Tags are cleaned the same way as when you type them, and rows whose address can't be read are skipped. Both are listed before anything is added.
 
 ## Saving and file conflicts
 

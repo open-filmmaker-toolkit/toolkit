@@ -391,6 +391,7 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
       <div class="group" id="outOne">
         <h3>The link</h3>
         <p class="url-out empty" id="out" aria-live="polite" aria-atomic="true"></p>
+        <ul class="msgs" id="m-out" aria-live="polite"></ul>
         <div class="out-acts">
           <button type="button" class="btn" id="copyBtn">Copy link</button>
           <span class="hint" id="outLen"></span>
@@ -661,9 +662,16 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
     }
     return { re: new RegExp(`^${src}$`) };
   }
+  // A date already in the name is kept, if it says enough for the rule. Anything else at the start is part of the name.
   function fillRule(value, tpl = rule()) {
-    const d = new Date(), yyyy = String(d.getFullYear()), mm = String(d.getMonth() + 1).padStart(2, '0'), q = `q${Math.floor(d.getMonth() / 3) + 1}`;
-    const name = clean(value).replace(/^\d{4}(?:[-_]\d{1,2})?[-_]?/, '').replace(/^q[1-4][-_]/, '').replace(/_/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'campaign-name';
+    const d = new Date(), has = t => tpl.includes(t);
+    let yyyy = String(d.getFullYear()), mm = String(d.getMonth() + 1).padStart(2, '0'), q = `q${Math.floor(d.getMonth() / 3) + 1}`, rest = clean(value);
+    const month = rest.match(/^((?:19|20)\d{2})[-_](0[1-9]|1[0-2])(?=[-_]|$)/), quarter = rest.match(/^((?:19|20)\d{2})[-_](q[1-4])(?=[-_]|$)/), year = rest.match(/^((?:19|20)\d{2})(?=[-_]|$)/);
+    const needsMonth = has('{yyyy-mm}') || has('{mm}');
+    if (month) { yyyy = month[1]; mm = month[2]; q = `q${Math.ceil(Number(mm) / 3)}`; rest = rest.slice(month[0].length); }
+    else if (quarter && !needsMonth) { yyyy = quarter[1]; q = quarter[2]; rest = rest.slice(quarter[0].length); }
+    else if (year && has('{yyyy}') && !needsMonth && !has('{q}')) { yyyy = year[1]; rest = rest.slice(year[0].length); }
+    const name = rest.replace(/_/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'campaign-name';
     return tpl.replace(/\{yyyy-mm\}/g, `${yyyy}-${mm}`).replace(/\{yyyy\}/g, yyyy).replace(/\{mm\}/g, mm).replace(/\{q\}/g, q).replace(/\{name\}/g, name);
   }
 
@@ -925,6 +933,8 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
       const same = links().find(l => l.url === current.url && l.id !== editingId);
       $('outLen').textContent = `${current.url.length} characters${same ? `. Already saved as ${nameOf(same)}` : ''}`;
     }
+    const was = editingId ? linkById(editingId) : null;
+    drawMsgs($('m-out'), current && was && was.url && was.url !== current.url ? [{ type: 'warn', text: 'This changes the link. Anything already printed or shared keeps the old one, which will no longer be listed here.', action: { label: 'Save as a new link', run: () => saveEditor(true) } }] : []);
     $('copyBtn').disabled = !current;
     const text = current ? current.url : null;
     if (text === qrFor) return;
@@ -981,14 +991,14 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
     set('label', $('f-label').value); set('notes', $('f-notes').value); set('indicatorId', $('f-indicator').value);
     return rec;
   }
-  function saveEditor() {
+  function saveEditor(asNew = false) {
     for (const f of ['source', 'medium', 'campaign']) touched.add(f);
     touched.add('base');
     update();
     const all = arr(C().links).slice();
     if (mode() === 'one') {
       if (!current) { toast('Fill in the page address, source, medium and campaign first.', true); return; }
-      const old = editingId && all.find(l => isObj(l) && l.id === editingId);
+      const old = !asNew && editingId && all.find(l => isObj(l) && l.id === editingId);
       const rec = readExtras(Object.assign({}, old || { id: newId('link'), created: today() }, { url: current.url, base: current.base }));
       for (const f of UTM) { if (current.values[f]) rec[f] = current.values[f]; else delete rec[f]; }
       if (old) all[all.indexOf(old)] = rec; else all.push(rec);
@@ -1098,10 +1108,33 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
     download(csv, name, 'text/csv;charset=utf-8');
     toast(`Exported ${plural(rows.length, 'link')} to ${name}`);
   }
-  // Spreadsheet import: the template's columns. A row needs a page address, or a tagged link to read one from.
+  // Spreadsheet import: the template's columns. A row needs a page address, or a link to read one from.
+  // A link is taken as it was shared, so its tags and page win over the other columns. Tags are cleaned either way.
+  const UTM_LABEL = { source: 'Source', medium: 'Medium', campaign: 'Campaign', term: 'Term', content: 'Content' };
+  function checkRow(r, problems) {
+    let p = parseBase(r.url), shared = {};
+    const base = parseBase(r.base);
+    if (p.ok) {
+      shared = untag(r.url).values;
+      if (!base.empty && (!base.ok || tag(base.url, {}) !== tag(p.url, {}))) problems.push(`Website address "${r.base}" doesn't match the link, so the link's page is used`);
+    } else {
+      if (!p.empty) { if (!base.ok) return `Link "${r.url}" isn't a web address`; problems.push(`Link "${r.url}" isn't a web address, so one is made from the website address`); }
+      if (base.empty) return '';
+      if (!base.ok) return `Website address "${r.base}" isn't a web address`;
+      p = base;
+    }
+    for (const f of UTM) {
+      const own = clean(r[f]), raw = str(shared[f]) || str(r[f]), v = clean(raw);
+      if (shared[f] && own && own !== v) problems.push(`${UTM_LABEL[f]} "${r[f]}" doesn't match the link, so the link's "${v}" is used`);
+      if (raw && raw !== v) problems.push(v ? `${UTM_LABEL[f]} "${raw}" is written as "${v}"` : `${UTM_LABEL[f]} "${raw}" has no letters or numbers to use, so it's left blank`);
+      if (v) r[f] = v; else delete r[f];
+    }
+    r.url = tag(p.url, r); r.base = tag(p.url, {});
+    return '';
+  }
   const nameIs = (a, b) => clean(a) === clean(b) && clean(a) !== '';
   const OFT_IMPORT = { noun: 'link', nouns: 'links', key: 'base', list: () => links(),
-    make: raw => { const v = Object.values(raw).find(x => /[?&]utm_[a-z]+=/i.test(x)); const u = v && untag(v); return u ? { base: u.base } : {}; },
+    check: checkRow,
     fields: [['Short name', 'label'], ['Link', 'url'], ['Website address', 'base'], ['Source', 'source'], ['Medium', 'medium'], ['Campaign', 'campaign'], ['Term', 'term'], ['Content', 'content'],
       ['For', 'for', 'enum', { values: v => { for (const [kind, f] of Object.entries(FOR)) { const x = forItems(kind).find(r => nameIs(f.name(r), v) || r.id === v); if (x) return `${kind}:${x.id}`; } return undefined; } }],
       ['Measures', 'indicatorId', 'enum', { values: v => (indicators().find(i => nameIs(i.text, v) || i.id === v) || {}).id }],
@@ -1109,9 +1142,6 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
     put: r => {
       const sel = forByValue(r.for); delete r.for;
       if (sel) r[FOR[sel.kind].key] = sel.rec.id;
-      const fromLink = r.url ? untag(r.url) : null;
-      for (const f of UTM) { const v = r[f] || (fromLink && fromLink.values[f]) || ''; if (v) r[f] = v; else delete r[f]; }
-      if (!r.url) { const p = parseBase(r.base); r.url = p.ok ? tag(p.url, Object.fromEntries(UTM.map(f => [f, clean(r[f])]))) : r.base; for (const f of UTM) if (r[f]) r[f] = clean(r[f]); }
       if (!r.created) r.created = today();
       setC('links', [...arr(C().links), r]);
     } };
@@ -1639,6 +1669,9 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
           else if (type === 'people' || type === 'places' || type === 'person' || type === 'place') { refs.push([key, type, many(type) ? list(v) : [v]]); return; }
           setPath(rec, key, val);
         });
+        // A tool can tidy a row before it's shown, add to its problems, or return why the row can't be used.
+        const unusable = S.check && S.check(rec, problems);
+        if (unusable) { out.push({ n: n + 2, skip: true, problems: [`${unusable}, so it's skipped`] }); return; }
         const keyField = S.fields.find(x => x[1] === S.key);
         const kv = S.key.split('.').reduce((o, k) => (o || {})[k], rec);
         if (S.key && (kv == null || str(kv).trim() === '') && !refs.some(x => x[0] === S.key && x[2].length)) { out.push({ n: n + 2, skip: true, problems: [`No ${keyField ? keyField[0].toLowerCase() : S.key}, so it's skipped`] }); return; }

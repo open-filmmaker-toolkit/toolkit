@@ -3989,6 +3989,7 @@ def test_month_views(browser, fake):
     # Month grids in the awards and social calendars and the festival strategy map, by keyboard and at phone width.
     for tool, sel in [('awards-social', '#views [data-v=month]'), ('festival-strategy', '#views [data-v=month]')]:
         ctx, pg, errs = new_page(browser, tool, fake)
+        pg.clock.set_fixed_time('2026-11-01T09:00:00')  # the month it opens on depends on today
         open_sample(pg, fake)
         pg.click(sel)
         check(pg.is_visible('#monthView') and pg.is_hidden('#rows' if tool == 'festival-strategy' else '#agenda') and pg.locator('#monthView .oft-cal-day').count() >= 28, '%s: shows a month grid' % tool)
@@ -4411,6 +4412,64 @@ def test_campaign_links(browser, fake):
     check(cl['convention'] == '{yyyy}-{q}_{name}' and len(cl['links']) == 7 and len(cl['presets']) == 1, 'saves the links, rule and combinations')
     check(new['source'] == 'newsletter' and new['content'] == 'kit-qr' and new['indicatorId'] == 'indicator-comments' and new['base'] == 'https://theriverkeeps.example.org/Act?ref=A%20B&x=1#sign', 'saves each link\'s tags, base address and indicator')
     check(all(data[k] == original[k] for k in ('partners', 'bookings', 'screenings', 'socialPosts', 'theoryOfChange')), 'leaves the records it reads as they were')
+    check(not errs, 'no page errors %s' % errs)
+    ctx.close()
+
+def test_campaign_links_fixes(browser, fake):
+    # The naming-rule fix keeps a campaign's own month, and a number that isn't a date.
+    ctx, pg, errs = new_page(browser, 'campaign-links', fake)
+    open_sample(pg, fake)
+    pg.click('#addBtn')
+    fixed = []
+    for name in ('2025-03-levee-comments', '1000-voices'):
+        pg.fill('#f-campaign', name); pg.locator('#f-campaign').blur()
+        pg.click('#m-campaign .msg-act')
+        fixed.append(pg.input_value('#f-campaign'))
+    check(fixed[0] == '2025-03_levee-comments' and re.fullmatch(r'\d{4}-\d{2}_1000-voices', fixed[1]), 'the naming-rule fix keeps the month and number in a name (%s)' % fixed)
+    # Importing: a link's own tags win, tags are cleaned, and an address that can't be read is skipped.
+    pg.evaluate("document.querySelectorAll('dialog[open]').forEach(d => d.close())")
+    import_csv(pg, 'links.csv', 'Short name,Link,Website address,Source,Medium,Campaign,Notes\n'
+               'Typo,,riverkeeps org/act,newsletter,email,x,\n'
+               'Differs,https://film.org/act?utm_source=instagram&utm_medium=social&utm_campaign=x,,newsletter,,,\n'
+               'Messy,https://film.org/b?utm_source=LinkedIn&utm_medium=Social%20Media&utm_campaign=Spring%20Push,,,,,\n'
+               'Columns,,film.org/c,Linked In,Email,Big Day,\n'
+               'Noted,,,newsletter,email,x,See https://film.org/d?utm_source=old\n')
+    rows = pg.inner_text('#oftImpRows')
+    check('3 links to add, 2 rows skipped' in pg.inner_text('#oftImpSummary') and 'riverkeeps org/act" isn\'t a web address' in rows and 'No website address' in rows and 'Source "newsletter" doesn\'t match the link' in rows, 'import lists rows it can\'t use and tags that disagree (%s)' % rows)
+    pg.click('#oftImpAdd'); pg.wait_for_timeout(200)
+    got = {l.get('label'): l for l in saved_project(pg, fake)['campaignLinks']['links']}
+    check('Typo' not in got and 'Noted' not in got, 'import skips rows with no address it can read')
+    check(got['Differs']['source'] == 'instagram' and 'utm_source=instagram' in got['Differs']['url'], 'an imported link and its tags agree')
+    check(got['Messy']['url'] == 'https://film.org/b?utm_source=linkedin&utm_medium=social-media&utm_campaign=spring-push' and [got['Messy'][k] for k in ('source', 'medium', 'campaign')] == ['linkedin', 'social-media', 'spring-push'], 'tags in an imported link are cleaned')
+    check(got['Columns']['url'] == 'https://film.org/c?utm_source=linked-in&utm_medium=email&utm_campaign=big-day' and got['Columns']['base'] == 'https://film.org/c', 'tags in imported columns are cleaned')
+    check(not errs, 'no page errors %s' % errs)
+    ctx.close()
+    # Editing a saved link's tags says the address changes, and can keep the old link.
+    ctx, pg, errs = new_page(browser, 'campaign-links', fake)
+    open_sample(pg, fake)
+    n = pg.locator('#rows .row').count()
+    pg.locator('#rows [data-edit]').first.click()
+    check(pg.locator('#m-out .msg').count() == 0, 'no warning before a saved link is changed')
+    pg.fill('#f-content', 'second-poster'); pg.locator('#f-content').blur()
+    check('keeps the old one' in pg.inner_text('#m-out'), 'warns that changing a saved link changes its address')
+    pg.click('#m-out .msg-act'); pg.wait_for_timeout(200)
+    links = saved_project(pg, fake)['campaignLinks']['links']
+    old = json.loads(sample)['campaignLinks']['links']
+    check(pg.locator('#rows .row').count() == n + 1 and links[:n] == old and links[n]['content'] == 'second-poster' and links[n]['id'] not in [l['id'] for l in old], 'saves it as a new link and keeps the old one')
+    check(not errs, 'no page errors %s' % errs)
+    ctx.close()
+    # Two links for a host made on the same day: the kit prints the one added last.
+    d = json.loads(sample)
+    d['campaignLinks']['links'] += [{'id': 'link-%s' % n, 'url': 'https://film.org/%s' % n, 'created': '2099-01-01', 'partnerId': 'partner-library'} for n in ('first', 'second')]
+    ctx, pg, errs = new_page(browser, 'screening-kit', fake, 'window.__file && (window.__file.text = %s);' % json.dumps(json.dumps(d)))
+    if fake:
+        open_sample(pg, fake)
+    else:
+        pg.set_input_files('#fileInput', files=[{'name': 'proj.oft.json', 'mimeType': 'application/json', 'buffer': json.dumps(d).encode()}]); pg.wait_for_timeout(300)
+    pg.select_option('#hostSel', 'partner:partner-library'); pg.wait_for_timeout(100)
+    pg.click('#printBtn')
+    r = pg.inner_text('#report') if pg.is_visible('#report') else pg.evaluate("document.getElementById('report').textContent")
+    check('film.org/second' in r and 'film.org/first' not in r, 'of two links from the same day, the kit prints the one added last')
     check(not errs, 'no page errors %s' % errs)
     ctx.close()
 
@@ -5997,6 +6056,7 @@ def main():
         test_theory_of_change(browser, fake)
         print('== campaign-links / tagging, bulk, QR codes, the naming rule and print')
         test_campaign_links(browser, fake)
+        test_campaign_links_fixes(browser, fake)
         print('== screening-kit / sections, images, checklist and print')
         test_screening_kit(browser, fake)
         print('== impact-report / results, attendance, stories and print')

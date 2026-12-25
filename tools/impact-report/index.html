@@ -934,6 +934,9 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
           else if (type === 'people' || type === 'places' || type === 'person' || type === 'place') { refs.push([key, type, many(type) ? list(v) : [v]]); return; }
           setPath(rec, key, val);
         });
+        // A tool can tidy a row before it's shown, add to its problems, or return why the row can't be used.
+        const unusable = S.check && S.check(rec, problems);
+        if (unusable) { out.push({ n: n + 2, skip: true, problems: [`${unusable}, so it's skipped`] }); return; }
         const keyField = S.fields.find(x => x[1] === S.key);
         const kv = S.key.split('.').reduce((o, k) => (o || {})[k], rec);
         if (S.key && (kv == null || str(kv).trim() === '') && !refs.some(x => x[0] === S.key && x[2].length)) { out.push({ n: n + 2, skip: true, problems: [`No ${keyField ? keyField[0].toLowerCase() : S.key}, so it's skipped`] }); return; }

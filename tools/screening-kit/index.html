@@ -495,11 +495,12 @@ input[type="date"]:focus, input[type="date"]:focus-within, input[type="time"]:fo
     setK('hosts', all);
   }
   // The host's link from campaign links: the newest one for this partner or booking.
+  // Links have a date but no time, so of two from the same day the one added last is newer.
   function hostLink() {
     if (!host) return null;
     const [kind, id] = host.split(/:(.*)/), key = kind === 'partner' ? 'partnerId' : 'bookingId';
     const all = doc.campaignLinks && typeof doc.campaignLinks === 'object' ? arr(doc.campaignLinks.links) : [];
-    return all.filter(l => l && typeof l === 'object' && l[key] === id && /^https?:\/\//.test(str(l.url))).sort((a, b) => str(b.created).localeCompare(str(a.created)))[0] || null;
+    return all.filter(l => l && typeof l === 'object' && l[key] === id && /^https?:\/\//.test(str(l.url))).reverse().sort((a, b) => str(b.created).localeCompare(str(a.created)))[0] || null;
   }
   const PN = () => (doc.pressNotes && typeof doc.pressNotes === 'object' ? doc.pressNotes : {});
   const TR = () => (doc.treatment && doc.treatment.sections && typeof doc.treatment.sections === 'object' ? doc.treatment.sections : {});
