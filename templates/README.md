@@ -37,6 +37,7 @@ Started in a spreadsheet and want to move to the tool? Most tools can import a f
 | Interview moments | [interview-moments-template.csv](interview-moments-template.csv) | | [Interview log](../tools/interview-log/) |
 | Press list | [press-list-template.csv](press-list-template.csv) | | [Press list](../tools/press-list/) |
 | Partner CRM | [partner-crm-template.csv](partner-crm-template.csv) | | [Partner CRM](../tools/partner-crm/) |
+| Campaign links | [campaign-links-template.csv](campaign-links-template.csv) | | [Campaign links](../tools/campaign-links/) |
 | Clearance log | [clearance-log-template.csv](clearance-log-template.csv) | [clearance-log-template.docx](clearance-log-template.docx) | [Clearance log](../tools/clearance-log/) |
 | Release log | [release-log-template.csv](release-log-template.csv) | [release-log-template.docx](release-log-template.docx) | [Release tracker](../tools/release-tracker/) |
 | Music cue sheet | [music-cue-sheet-template.csv](music-cue-sheet-template.csv) | [music-cue-sheet-template.docx](music-cue-sheet-template.docx) | [Music cue sheet](../tools/music-cue-sheet/) |

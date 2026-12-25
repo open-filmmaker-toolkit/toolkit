@@ -5282,6 +5282,68 @@
     ],
     "tech": "84 minutes. Stereo sound is fine for most rooms."
   },
+  "campaignLinks": {
+    "presets": [
+      {
+        "id": "preset-screening-kits",
+        "name": "Screening kits",
+        "medium": "screening",
+        "campaign": "2026-12_levee-comments"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-library-kit",
+        "label": "Library screening kit",
+        "url": "https://theriverkeeps.example.org/take-action?utm_source=hammond-public-library&utm_medium=screening&utm_campaign=2026-12_levee-comments&utm_content=kit-qr",
+        "base": "https://theriverkeeps.example.org/take-action",
+        "source": "hammond-public-library",
+        "medium": "screening",
+        "campaign": "2026-12_levee-comments",
+        "content": "kit-qr",
+        "partnerId": "partner-library",
+        "indicatorId": "indicator-comments",
+        "created": "2026-11-20",
+        "notes": "Printed on the back page of the library kit."
+      },
+      {
+        "id": "link-riverside-booking",
+        "label": "Riverside library screening",
+        "url": "https://theriverkeeps.example.org/take-action?utm_source=riverside-public-library&utm_medium=screening&utm_campaign=2026-12_levee-comments&utm_content=kit-qr",
+        "base": "https://theriverkeeps.example.org/take-action",
+        "source": "riverside-public-library",
+        "medium": "screening",
+        "campaign": "2026-12_levee-comments",
+        "content": "kit-qr",
+        "bookingId": "booking-riverside-library",
+        "indicatorId": "indicator-comments",
+        "created": "2026-11-20"
+      },
+      {
+        "id": "link-november-newsletter",
+        "label": "November newsletter",
+        "url": "https://theriverkeeps.example.org/screenings?city=hammond&utm_source=newsletter&utm_medium=email&utm_campaign=2026-11_community-preview#rsvp",
+        "base": "https://theriverkeeps.example.org/screenings?city=hammond#rsvp",
+        "source": "newsletter",
+        "medium": "email",
+        "campaign": "2026-11_community-preview",
+        "screeningId": "screening-grain-elevator",
+        "indicatorId": "indicator-attendance",
+        "created": "2026-10-28"
+      },
+      {
+        "id": "link-gazette",
+        "label": "Hammond Gazette story",
+        "url": "https://theriverkeeps.example.org/?utm_source=hammond-gazette&utm_medium=referral&utm_campaign=2026-11_community-preview",
+        "base": "https://theriverkeeps.example.org/",
+        "source": "hammond-gazette",
+        "medium": "referral",
+        "campaign": "2026-11_community-preview",
+        "pressOutletId": "outlet-gazette",
+        "created": "2026-11-02"
+      }
+    ]
+  },
   "impactReport": {
     "periodStart": "2026-09-01",
     "periodEnd": "2027-03-31",
