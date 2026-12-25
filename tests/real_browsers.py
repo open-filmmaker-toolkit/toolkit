@@ -6,9 +6,7 @@ Run: pip install selenium
 
 The main browser tests (tests/browser_tools.py) use Playwright, which can only drive
 its own downloaded browsers. This file uses Selenium instead, so it can drive the
-browsers people actually have. CI runs it weekly, on demand, and on pull requests
-that change it, in the Firefox on GitHub's Linux runners and the Safari on its Mac
-runners, with nothing to download.
+browsers people actually have. CI doesn't run it.
 
 Per tool: the page starts, the sample opens, saving produces a project file that
 keeps the sample's data and reopens, the tool's own export downloads, its main

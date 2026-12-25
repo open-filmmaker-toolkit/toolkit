@@ -3989,6 +3989,7 @@ def test_month_views(browser, fake):
     # Month grids in the awards and social calendars and the festival strategy map, by keyboard and at phone width.
     for tool, sel in [('awards-social', '#views [data-v=month]'), ('festival-strategy', '#views [data-v=month]')]:
         ctx, pg, errs = new_page(browser, tool, fake)
+        pg.clock.set_fixed_time('2026-11-01T09:00:00')  # the month it opens on depends on today
         open_sample(pg, fake)
         pg.click(sel)
         check(pg.is_visible('#monthView') and pg.is_hidden('#rows' if tool == 'festival-strategy' else '#agenda') and pg.locator('#monthView .oft-cal-day').count() >= 28, '%s: shows a month grid' % tool)
